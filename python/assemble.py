@@ -234,7 +234,7 @@ def test_produced_car(io, selections):
         io.println("PASS")
 
 def main(io):
-    step = 0
+    step = CarType_Q
     selections = CarSelections()
     while True:
         show_menu(io, step)
