@@ -50,11 +50,21 @@
 
 ## 단계별 분해 (Plan_N.md)
 
-- **Plan_1.md** — `python/assemble.py`에 대한 characterization test 작성 (pytest, 리팩토링 없이 현재 동작만 고정).
-- **Plan_2.md** — 매직 넘버 제거: 차량 타입/엔진/제동장치/조향장치 값을 상수(Enum 유사)로 정리, 전역 변수명 개선. 동작 변경 없음.
-- **Plan_3.md** — (기존 Plan_3 + Plan_4 병합) 전역 상태(`q0`~`q4`) 제거 → 하나의 상태 객체로 캡슐화하고,
-  동시에 조합 검증 규칙(`is_valid_check`)을 그 객체의 메서드로 분리한다. 범위가 크지 않아 한 단계로 묶어 진행.
-- **Plan_4.md** — 입출력(print/input/clear/delay)을 추상화하여 콘솔 구현과 테스트용 구현으로 분리 (`v2`의 `AssembleConsole` / `AssembleTestable` 구조에 대응). 이 단계 이후에는 pytest가 실제 입력을 리스트로 주입하고 출력을 캡처하는 방식으로 완전히 전환 가능해진다.
-- **Plan_5.md** — 전체 회귀 테스트 및 정리 (python 범위 내에서만).
+- **Plan_1.md** — ✅ 완료. `python/assemble.py`에 대한 characterization test 22개 작성 (pytest, 리팩토링 없이 현재 동작만 고정).
+- **Plan_2.md** — ✅ 완료. 매직 넘버 제거: 차량 타입/엔진/제동장치/조향장치 값을 상수(Enum 유사)로 정리. 동작 변경 없음.
+- **Plan_3.md** — ✅ 완료. (기존 Plan_3 + Plan_4 병합) 전역 상태(`q0`~`q4`) 제거 → `CarSelections` 객체로 캡슐화하고,
+  조합 검증 규칙(`is_valid_check`)을 그 객체의 메서드로 분리했다.
+- **Plan_4.md** — ✅ 완료. 입출력(print/input/clear/delay)을 `ConsoleIO`/`TestableIO`로 추상화 (`v2`의
+  `AssembleConsole` / `AssembleTestable` 구조에 대응). 테스트가 입력을 리스트로 주입하고 출력을 캡처하는
+  방식으로 완전히 전환됨.
+- **Plan_5.md** — ✅ 완료. 잔여 매직 넘버(`step = 0` → `CarType_Q`) 정리, 전체 회귀 검증(22개 테스트 +
+  원본과의 12개 시나리오 바이트 단위 출력 비교) 완료.
 
-각 Plan 문서는 실행 시점에 세부 태스크, 파일별 변경 범위, 테스트 코드, 커밋 단위를 구체적으로 기술한다.
+각 Plan 문서는 실행 시점에 세부 태스크, 파일별 변경 범위, 테스트 코드, 커밋 단위를 구체적으로 기술했다.
+
+## 최종 상태
+
+`python/assemble.py`는 도메인(`CarSelections`)과 I/O(`ConsoleIO`/`TestableIO`)가 분리된 구조로 리팩토링되었으며,
+원본과 동일한 출력/동작을 22개 characterization test와 수동 시나리오 비교로 검증했다. 이번 Entire_plan.md에서
+정의한 python 범위의 리팩토링은 여기서 종료한다. `java/assemble.java`, `cpp/assemble.cpp`는 계획대로 이번
+범위에서 다루지 않았다.
