@@ -39,7 +39,7 @@
 2. 리팩토링 우선 대상은 `python/assemble.py`로 하고, pycode(pytest)로 검증하며 진행한다.
 3. 전역 가변 상태 제거, 절차형 코드를 역할별로 분리(도메인 로직 / 입출력 / 화면 표시)한다.
 4. 매직 넘버(1~4 등)를 의미 있는 상수/Enum으로 정리한다.
-5. Python 리팩토링에서 검증된 구조를 참고하여, 이후 단계에서 `java/assemble.java`, `cpp/assemble.cpp`도 `v2`와 동일한 방향(도메인/I/O 분리 + 테스트 가능한 구조)으로 정리하는 것을 옵션으로 남겨둔다(우선순위는 낮음, 별도 Plan에서 결정).
+5. 이번 리팩토링 범위는 `python/assemble.py`로 한정한다. `java/assemble.java`, `cpp/assemble.cpp`는 이번 범위에서 다루지 않는다. `v2/*.java`는 목표 아키텍처(도메인/I/O 분리 + 테스트 가능한 구조)의 참고 예시로만 사용한다.
 
 ## 원칙 (CLAUDE.md 준수)
 
@@ -55,6 +55,6 @@
 - **Plan_3.md** — 전역 상태(`q0`~`q4`) 제거 → 상태를 하나의 객체/딕셔너리로 캡슐화.
 - **Plan_4.md** — 유효성 검사 규칙(`is_valid_check`, `is_valid_range`)과 조합 규칙을 도메인 계층으로 분리 (`v2`의 `isValidCheck`, `isValidRange`에 대응).
 - **Plan_5.md** — 입출력(print/input/clear/delay)을 추상화하여 콘솔 구현과 테스트용 구현으로 분리 (`v2`의 `AssembleConsole` / `AssembleTestable` 구조에 대응). 이 단계 이후에는 pytest가 실제 입력을 리스트로 주입하고 출력을 캡처하는 방식으로 완전히 전환 가능해진다.
-- **Plan_6.md** — 전체 회귀 테스트 및 정리, 필요 시 `java`/`cpp` 동기화 여부 결정.
+- **Plan_6.md** — 전체 회귀 테스트 및 정리 (python 범위 내에서만).
 
 각 Plan 문서는 실행 시점에 세부 태스크, 파일별 변경 범위, 테스트 코드, 커밋 단위를 구체적으로 기술한다.
