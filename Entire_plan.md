@@ -52,9 +52,9 @@
 
 - **Plan_1.md** — `python/assemble.py`에 대한 characterization test 작성 (pytest, 리팩토링 없이 현재 동작만 고정).
 - **Plan_2.md** — 매직 넘버 제거: 차량 타입/엔진/제동장치/조향장치 값을 상수(Enum 유사)로 정리, 전역 변수명 개선. 동작 변경 없음.
-- **Plan_3.md** — 전역 상태(`q0`~`q4`) 제거 → 상태를 하나의 객체/딕셔너리로 캡슐화.
-- **Plan_4.md** — 유효성 검사 규칙(`is_valid_check`, `is_valid_range`)과 조합 규칙을 도메인 계층으로 분리 (`v2`의 `isValidCheck`, `isValidRange`에 대응).
-- **Plan_5.md** — 입출력(print/input/clear/delay)을 추상화하여 콘솔 구현과 테스트용 구현으로 분리 (`v2`의 `AssembleConsole` / `AssembleTestable` 구조에 대응). 이 단계 이후에는 pytest가 실제 입력을 리스트로 주입하고 출력을 캡처하는 방식으로 완전히 전환 가능해진다.
-- **Plan_6.md** — 전체 회귀 테스트 및 정리 (python 범위 내에서만).
+- **Plan_3.md** — (기존 Plan_3 + Plan_4 병합) 전역 상태(`q0`~`q4`) 제거 → 하나의 상태 객체로 캡슐화하고,
+  동시에 조합 검증 규칙(`is_valid_check`)을 그 객체의 메서드로 분리한다. 범위가 크지 않아 한 단계로 묶어 진행.
+- **Plan_4.md** — 입출력(print/input/clear/delay)을 추상화하여 콘솔 구현과 테스트용 구현으로 분리 (`v2`의 `AssembleConsole` / `AssembleTestable` 구조에 대응). 이 단계 이후에는 pytest가 실제 입력을 리스트로 주입하고 출력을 캡처하는 방식으로 완전히 전환 가능해진다.
+- **Plan_5.md** — 전체 회귀 테스트 및 정리 (python 범위 내에서만).
 
 각 Plan 문서는 실행 시점에 세부 태스크, 파일별 변경 범위, 테스트 코드, 커밋 단위를 구체적으로 기술한다.
