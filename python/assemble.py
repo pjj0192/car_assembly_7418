@@ -28,11 +28,25 @@ BROKEN_ENGINE = 4
 ACTION_RUN = 1
 ACTION_TEST = 2
 
-q0 = 0
-q1 = 0
-q2 = 0
-q3 = 0
-q4 = 0
+class CarSelections:
+    def __init__(self):
+        self.car_type = 0
+        self.engine = 0
+        self.brake = 0
+        self.steering = 0
+
+    def is_valid_check(self):
+        if self.car_type == SEDAN and self.brake == CONTINENTAL:
+            return False
+        if self.car_type == SUV and self.engine == TOYOTA:
+            return False
+        if self.car_type == TRUCK and self.engine == WIA:
+            return False
+        if self.car_type == TRUCK and self.brake == MANDO:
+            return False
+        if self.brake == BOSCH_B and self.steering != BOSCH_S:
+            return False
+        return True
 
 def delay(ms):
     t = ms / 1000.0
@@ -103,9 +117,8 @@ def is_valid_range(step, ans):
             return False
     return True
 
-def select_car_type(a):
-    global q0
-    q0 = a
+def select_car_type(selections, a):
+    selections.car_type = a
     if a == SEDAN:
         print("차량 타입으로 Sedan을 선택하셨습니다.")
     elif a == SUV:
@@ -113,9 +126,8 @@ def select_car_type(a):
     elif a == TRUCK:
         print("차량 타입으로 Truck을 선택하셨습니다.")
 
-def select_engine(a):
-    global q1
-    q1 = a
+def select_engine(selections, a):
+    selections.engine = a
     if a == GM:
         print("GM 엔진을 선택하셨습니다.")
     elif a == TOYOTA:
@@ -125,9 +137,8 @@ def select_engine(a):
     elif a == BROKEN_ENGINE:
         print("고장난 엔진을 선택하셨습니다.")
 
-def select_brake(a):
-    global q2
-    q2 = a
+def select_brake(selections, a):
+    selections.brake = a
     if a == MANDO:
         print("MANDO 제동장치를 선택하셨습니다.")
     elif a == CONTINENTAL:
@@ -135,80 +146,67 @@ def select_brake(a):
     elif a == BOSCH_B:
         print("BOSCH 제동장치를 선택하셨습니다.")
 
-def select_steering(a):
-    global q3
-    q3 = a
+def select_steering(selections, a):
+    selections.steering = a
     if a == BOSCH_S:
         print("BOSCH 조향장치를 선택하셨습니다.")
     elif a == MOBIS:
         print("MOBIS 조향장치를 선택하셨습니다.")
 
-def is_valid_check():
-    if q0 == SEDAN and q2 == CONTINENTAL:
-        return False
-    if q0 == SUV and q1 == TOYOTA:
-        return False
-    if q0 == TRUCK and q1 == WIA:
-        return False
-    if q0 == TRUCK and q2 == MANDO:
-        return False
-    if q2 == BOSCH_B and q3 != BOSCH_S:
-        return False
-    return True
-
-def run_produced_car():
-    if not is_valid_check():
+def run_produced_car(selections):
+    if not selections.is_valid_check():
         print("자동차가 동작되지 않습니다")
         return
-    if q1 == BROKEN_ENGINE:
+    if selections.engine == BROKEN_ENGINE:
         print("엔진이 고장나있습니다.")
         print("자동차가 움직이지 않습니다.")
         return
 
-    if q0 == SEDAN:
+    if selections.car_type == SEDAN:
         print("Car Type : Sedan")
-    elif q0 == SUV:
+    elif selections.car_type == SUV:
         print("Car Type : SUV")
-    elif q0 == TRUCK:
+    elif selections.car_type == TRUCK:
         print("Car Type : Truck")
 
-    if q1 == GM:
+    if selections.engine == GM:
         print("Engine   : GM")
-    elif q1 == TOYOTA:
+    elif selections.engine == TOYOTA:
         print("Engine   : TOYOTA")
-    elif q1 == WIA:
+    elif selections.engine == WIA:
         print("Engine   : WIA")
 
-    if q2 == MANDO:
+    if selections.brake == MANDO:
         print("Brake    : Mando")
-    elif q2 == CONTINENTAL:
+    elif selections.brake == CONTINENTAL:
         print("Brake    : Continental")
-    elif q2 == BOSCH_B:
+    elif selections.brake == BOSCH_B:
         print("Brake    : Bosch")
 
-    if q3 == BOSCH_S:
+    if selections.steering == BOSCH_S:
         print("Steering : Bosch")
-    elif q3 == MOBIS:
+    elif selections.steering == MOBIS:
         print("Steering : Mobis")
 
     print("자동차가 동작됩니다.")
 
-def test_produced_car():
-    if q0 == SEDAN and q2 == CONTINENTAL:
+def test_produced_car(selections):
+    if selections.car_type == SEDAN and selections.brake == CONTINENTAL:
         print("FAIL\nSedan에는 Continental제동장치 사용 불가")
-    elif q0 == SUV and q1 == TOYOTA:
+    elif selections.car_type == SUV and selections.engine == TOYOTA:
         print("FAIL\nSUV에는 TOYOTA엔진 사용 불가")
-    elif q0 == TRUCK and q1 == WIA:
+    elif selections.car_type == TRUCK and selections.engine == WIA:
         print("FAIL\nTruck에는 WIA엔진 사용 불가")
-    elif q0 == TRUCK and q2 == MANDO:
+    elif selections.car_type == TRUCK and selections.brake == MANDO:
         print("FAIL\nTruck에는 Mando제동장치 사용 불가")
-    elif q2 == BOSCH_B and q3 != BOSCH_S:
+    elif selections.brake == BOSCH_B and selections.steering != BOSCH_S:
         print("FAIL\nBosch제동장치에는 Bosch조향장치 이외 사용 불가")
     else:
         print("PASS")
 
 def main():
     step = 0
+    selections = CarSelections()
     while True:
         show_menu(step)
         buf = input("INPUT > ").strip()
@@ -236,29 +234,29 @@ def main():
             continue
 
         if step == CarType_Q:
-            select_car_type(ans)
+            select_car_type(selections, ans)
             delay(800)
             step = Engine_Q
         elif step == Engine_Q:
-            select_engine(ans)
+            select_engine(selections, ans)
             delay(800)
             step = brakeSystem_Q
         elif step == brakeSystem_Q:
-            select_brake(ans)
+            select_brake(selections, ans)
             delay(800)
             step = SteeringSystem_Q
         elif step == SteeringSystem_Q:
-            select_steering(ans)
+            select_steering(selections, ans)
             delay(800)
             step = Run_Test
         elif step == Run_Test:
             if ans == ACTION_RUN:
-                run_produced_car()
+                run_produced_car(selections)
                 delay(2000)
             elif ans == ACTION_TEST:
                 print("Test...")
                 delay(1500)
-                test_produced_car()
+                test_produced_car(selections)
                 delay(2000)
 
 if __name__ == "__main__":
